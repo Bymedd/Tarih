@@ -1,0 +1,91 @@
+/* ========================================
+   Responsive Stilleri
+   ======================================== */
+
+@media (max-width: 1024px) {
+    .title-main {
+        font-size: 2.5rem;
+    }
+    .title-sub {
+        font-size: 1.3rem;
+    }
+    .scene-content {
+        padding: 0 1rem;
+        text-align: center;
+    }
+    .scene-title {
+        text-align: center;
+        border-left: none;
+        border-bottom: 3px solid var(--color-accent);
+        padding-left: 0;
+        padding-bottom: 0.5rem;
+        margin-bottom: 2rem;
+    }
+    .scene-text {
+        text-align: center;
+    }
+    .scene-map-controls {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .intro-content {
+        padding: 1rem;
+    }
+    .title-main {
+        font-size: 2rem;
+    }
+    .title-sub {
+        font-size: 1.1rem;
+    }
+    .scene {
+        padding: 2rem 1rem;
+        height: auto;
+        min-height: 80vh;
+    }
+    .scene-text p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+    #timeline {
+        padding: 1rem;
+    }
+    .controls-panel {
+        bottom: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title-main {
+        font-size: 1.8rem;
+        line-height: 1.2;
+    }
+    .title-sub {
+        font-size: 1rem;
+    }
+    .scroll-indicator {
+        bottom: 1.5rem;
+    }
+    .map-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+    }
+    .controls-panel {
+        gap: 0.5rem;
+    }
+    .control-btn {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media print {
+    #loader, #controls, #timeline, .scroll-indicator {
+        display: none !important;
+    }
+    body {
+        background-color: white;
+        color: black;
+    }
+}
