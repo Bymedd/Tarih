@@ -1,0 +1,125 @@
+/* ========================================
+   Harita (Map) Stilleri
+   ======================================== */
+
+#map-animation-layer {
+    transition: all 1s ease;
+}
+
+.map-layer path {
+    transition: fill 0.5s ease, stroke 0.5s ease, opacity 0.5s ease;
+}
+
+.map-region-highlight {
+    fill: var(--color-accent-gold) !important;
+    opacity: 0.6;
+    transition: fill 0.8s ease, opacity 0.8s ease;
+}
+
+.map-border {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2;
+    stroke-dasharray: 10, 5;
+    opacity: 0;
+    transition: opacity 1s ease, stroke-dashoffset 2s ease;
+}
+
+.map-border.visible {
+    opacity: 0.8;
+    stroke-dashoffset: 0;
+}
+
+.migration-path {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.migration-path.animate {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawMigration 3s ease forwards;
+}
+
+@keyframes drawMigration {
+    to { stroke-dashoffset: 0; }
+}
+
+.city-marker {
+    fill: var(--color-accent-gold);
+    stroke: var(--color-text);
+    stroke-width: 1.5;
+    transition: r 0.3s ease, fill 0.3s ease;
+    cursor: pointer;
+}
+
+.city-marker:hover {
+    r: 6;
+    fill: var(--color-accent);
+}
+
+.city-label {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 10px;
+    fill: var(--color-text);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.city-label.visible {
+    opacity: 1;
+}
+
+.map-legend {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background-color: var(--color-bg);
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    z-index: var(--z-controls);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    transform: translateY(20px);
+}
+
+.map-legend.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.map-legend h3 {
+    font-size: 1rem;
+    color: var(--color-text);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 0.75rem;
+}
+
+.legend-dot.city { background-color: var(--color-accent-gold); }
+.legend-dot.border { background-color: var(--color-accent); border: 1px solid var(--color-text); }
+.legend-dot.migration { background-color: var(--color-accent); height: 2px; border-radius: 0; width: 14px; }
